@@ -1,0 +1,2 @@
+const { makeFeature } = require('../crud'); const User = require('../users/model'); const Ticket = require('../tickets/model'); const Message = require('../messages/model');
+module.exports = makeFeature(require('./model'), 'attachment_id', { required: ['file_name', 'file_path'], foreignKeys: [['ticket_id', Ticket, 'ticket_id'], ['message_id', Message, 'message_id'], ['uploaded_by', User, 'user_id']] }).service;

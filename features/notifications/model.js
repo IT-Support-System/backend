@@ -1,0 +1,2 @@
+const { DataTypes } = require('sequelize'); const sequelize = require('../../database');
+module.exports = sequelize.define('Notification', { notification_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true }, user_id: { type: DataTypes.INTEGER }, ticket_id: { type: DataTypes.INTEGER }, message: { type: DataTypes.TEXT }, is_read: { type: DataTypes.BOOLEAN }, created_at: { type: DataTypes.DATE } }, { tableName: 'notifications', timestamps: false });

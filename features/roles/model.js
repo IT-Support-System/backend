@@ -1,20 +1,7 @@
-const DataTypes = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../../database');
 
-const Role = sequelize.define('Role', {
-    id:{
-        type: DataTypes.INTEGER,
-        autoIncrement: true,
-        primaryKey: true
-    },
-    name: {
-        type: DataTypes.STRING,
-        allowNULL: false
-    }
-    
-}, {
-        createdAt: 'Created_At',
-        updatedAt: 'Updated_At'
-});
-
-module.exports = Role;
+module.exports = sequelize.define('Role', {
+  role_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+  role_name: { type: DataTypes.STRING(100), allowNull: false },
+}, { tableName: 'roles', timestamps: false });

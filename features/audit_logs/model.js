@@ -1,0 +1,2 @@
+const { DataTypes } = require('sequelize'); const sequelize = require('../../database');
+module.exports = sequelize.define('AuditLog', { log_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, field: 'log_in' }, user_id: { type: DataTypes.INTEGER }, action: { type: DataTypes.STRING(100) }, description: { type: DataTypes.TEXT }, created_at: { type: DataTypes.DATE } }, { tableName: 'audit_logs', timestamps: false });

@@ -1,0 +1,2 @@
+const { DataTypes } = require('sequelize'); const sequelize = require('../../database');
+module.exports = sequelize.define('TicketHistory', { history_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true }, ticket_id: { type: DataTypes.INTEGER }, changed_by: { type: DataTypes.INTEGER }, old_status: { type: DataTypes.STRING(50) }, new_status: { type: DataTypes.STRING(50) }, changed_at: { type: DataTypes.DATE } }, { tableName: 'ticket_history', timestamps: false });

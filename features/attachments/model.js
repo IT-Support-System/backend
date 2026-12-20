@@ -1,0 +1,2 @@
+const { DataTypes } = require('sequelize'); const sequelize = require('../../database');
+module.exports = sequelize.define('Attachment', { attachment_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true }, ticket_id: { type: DataTypes.INTEGER }, message_id: { type: DataTypes.INTEGER, allowNull: true }, uploaded_by: { type: DataTypes.INTEGER }, file_name: { type: DataTypes.STRING(255) }, file_path: { type: DataTypes.STRING(500) }, file_size: { type: DataTypes.BIGINT }, uploaded_at: { type: DataTypes.DATE } }, { tableName: 'attachments', timestamps: false });

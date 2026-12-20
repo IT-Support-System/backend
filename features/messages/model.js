@@ -1,0 +1,2 @@
+const { DataTypes } = require('sequelize'); const sequelize = require('../../database');
+module.exports = sequelize.define('Message', { message_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true }, ticket_id: { type: DataTypes.INTEGER }, sender_id: { type: DataTypes.INTEGER }, message_content: { type: DataTypes.TEXT, allowNull: false }, sent_at: { type: DataTypes.DATE } }, { tableName: 'messages', timestamps: false });

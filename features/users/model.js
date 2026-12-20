@@ -1,40 +1,7 @@
-const DataTypes = require('sequelize');
-const sequelize = require('../../database');
-
-const User =  sequelize.define('User',{
-    id:{
-        type: DataTypes.INTEGER,
-        autoIncrement: true,
-        primaryKey: true
-    },
-    full_name:{
-        type: DataTypes.STRING,
-        allowNULL: false
-    },
-    username: {
-        type: DataTypes.STRING,
-        allowNULL: false
-    },
-    email:{
-        type: DataTypes.STRING,
-        allowNULL: false,
-        unique: true
-    },
-    phone: {
-        type: DataTypes.STRING,
-        allowNULL: false
-    },
-    password:{
-        type: DataTypes.STRING,
-        allowNULL: false
-    },
-    role_id: {
-        type: DataTypes.INTEGER,
-        allowNULL: false
-    }
-    },{
-    createdAt: 'Created_At',
-    updatedAt: 'Updated_At'
-});
-
-module.exports = User;
+const { DataTypes } = require('sequelize'); const sequelize = require('../../database');
+module.exports = sequelize.define('User', {
+  user_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+  full_name: { type: DataTypes.STRING(150), allowNull: false }, email: { type: DataTypes.STRING(100), allowNull: false }, password: { type: DataTypes.STRING(100), allowNull: false },
+  phone: { type: DataTypes.STRING(15) }, role_id: { type: DataTypes.INTEGER }, account_status: { type: DataTypes.STRING(50) },
+  created_at: { type: DataTypes.DATE },
+}, { tableName: 'users', timestamps: false });
