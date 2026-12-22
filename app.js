@@ -1,3 +1,4 @@
+require('dotenv').config();
 const sequelize = require('./database');
 const express = require('express');
 const app = express();
@@ -7,6 +8,7 @@ app.use(express.json());
 const routes = {
   roles: require('./features/roles/routes'),
   users: require('./features/users/routes'),
+  auth: require('./features/auth/routes'),
   categories: require('./features/categories/routes'),
   tickets: require('./features/tickets/routes'),
   messages: require('./features/messages/routes'),
@@ -23,8 +25,9 @@ if (require.main === module) {
   sequelize.authenticate().then(() => {
     console.log('Database connected successfully');
     app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
-  }).catch(() => {
-    console.error('Database connection failed. Check database availability and .env configuration.');
+  }).catch((error) => {
+    console.error('Database connection failed:');
+    console.error(error.message);
     process.exitCode = 1;
   });
 }
